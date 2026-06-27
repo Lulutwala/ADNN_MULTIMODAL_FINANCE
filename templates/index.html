@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fin-Vision</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+        }
+
+        .card {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Fin-Vision</h1>
+
+<h3>Understanding Financial Risk from Charts and News</h3>
+
+<form action="/web_predict" method="post">
+
+    <input
+        type="text"
+        name="ticker"
+        placeholder="Enter ticker (AAPL)"
+        required
+    >
+
+    <button type="submit">
+        Analyze
+    </button>
+
+</form>
+
+{% if result %}
+
+<div class="card">
+
+    <h2>{{ result.ticker }}</h2>
+
+    <p><b>Risk:</b> {{ result.predicted_risk }}</p>
+
+    <p><b>Confidence:</b>
+       {{ "%.2f"|format(result.confidence * 100) }}%
+    </p>
+
+    <p><b>Sentiment:</b>
+       {{ result.sentiment_label }}
+    </p>
+
+    <p><b>Headline:</b></p>
+
+    <p>{{ result.headline }}</p>
+
+    <p><b>Explanation:</b></p>
+
+    <p>{{ result.explanation }}</p>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>
